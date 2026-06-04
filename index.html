@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light</title>
+</head>
+<body>
+    <div style="width: 40px; display: flex; flex-direction: column; background-color: black; align-items: center; padding: 7px; gap: 8px; border-radius: 20px;">
+        <div class="red" style="background-color: black; width: 30px; height: 30px; border-radius: 50%;">
+
+        </div>
+        <div class="yellow" style="background-color: black; width: 30px; height: 30px; border-radius: 50%;">
+            
+        </div>
+        <div class="green" style="background-color: black; width: 30px; height: 30px; border-radius: 50%;">
+            
+        </div>
+    </div>
+
+    <script>
+        let merah = document.querySelector(".red")
+        let yellow = document.querySelector(".yellow")
+        let green = document.querySelector(".green")
+
+        function trafficLight () {
+            merah.style.backgroundColor = "red"
+            yellow.style.backgroundColor = "black"
+            green.style.backgroundColor = "black"
+
+            setTimeout (() => {
+                merah.style.backgroundColor = "black"
+                yellow.style.backgroundColor = "yellow"
+                setTimeout (() => {
+                    green.style.backgroundColor = "green"
+                    yellow.style.backgroundColor = "black"
+                    setTimeout (() => {
+                        trafficLight()
+                    }, 3000)
+                }, 2000)
+            }, 3000)
+        }
+
+        trafficLight()
+    </script>
+</body>
+</html>
